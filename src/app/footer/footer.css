@@ -1,0 +1,9 @@
+h3{
+    font-weight: bold;
+    font-style: normal;
+    display: inline-block;
+    background: linear-gradient(135deg, #046e0f, #23f40b);
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color:transparent;
+}

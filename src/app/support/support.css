@@ -1,0 +1,69 @@
+.gradient-text {
+   /* font-weight: bold; */
+    font-style: normal;
+    display: inline-block;
+    background: linear-gradient(135deg, #046e0f, #23f40b);
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color:transparent;
+}
+
+.support-page {
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.support-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fdfdfd;
+}
+
+.support-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+}
+
+.support-form-section {
+  background: linear-gradient(90deg, #e0f7fa, #ffffff);
+  animation: fadeUp 1s ease-in-out;
+}
+
+.form-control {
+  border-radius: 0.5rem;
+}
+
+.btn {
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.fade-in-section {
+  opacity: 0;
+  animation: fadeUp 1.2s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.error-message
+{
+  color:red;
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .support-card {
+    margin-bottom: 20px;
+  }
+}

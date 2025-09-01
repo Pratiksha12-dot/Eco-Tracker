@@ -1,0 +1,138 @@
+  
+<section class="section mb-5">
+  <div class="overlay"></div>
+  <div class="container text-center heading">
+    <h1 class="fw-bold display-4 animate-typewriter">Welcome to EcoTracker</h1>
+    <p class="lead animate-fade-in">Let’s build a greener, cleaner tomorrow by tracking our impact today.</p>
+    <div class="leaf-container">
+      <span class="leaf leaf1">🍃</span>
+      <span class="leaf leaf2">🌿</span>
+      <span class="leaf leaf3">🍂</span>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- my(Vertical Margin from top to bottom) -->
+
+
+<section class="container my-5"> 
+  <h2 class="text-center fw-bold display-5 text-success mb-5">
+    🌍 Your Journey to Greener Living Starts Here
+  </h2>
+
+  <div class="timeline position-relative">
+    <!-- Timeline line -->
+    <div class="timeline-line"></div>
+
+    <!-- Step 1 -->
+    <div class="timeline-item mb-5 animate__animated animate__fadeInUp">
+      <div class="timeline-icon">🌱</div>
+      <div class="timeline-content">
+        <h4 class="fw-bold">Step 1: Awareness Awakens</h4>
+        <p class="text-muted">
+          You realize the planet needs action. It's not just about change — it's about responsibility. 
+          Every action, big or small, leaves a mark.
+        </p>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="timeline-item mb-5 animate__animated animate__fadeInUp animate__delay-1s">
+      <div class="timeline-icon">📊</div>
+      <div class="timeline-content">
+        <h4 class="fw-bold">Step 2: Measure What Matters</h4>
+        <p class="text-muted">
+          With EcoTracker, you analyze your carbon footprint — from daily travel to food choices. 
+          Because knowing your impact is the first move toward reducing it.
+        </p>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="timeline-item mb-5 animate__animated animate__fadeInUp animate__delay-2s">
+      <div class="timeline-icon">🔧</div>
+      <div class="timeline-content">
+        <h4 class="fw-bold">Step 3: Small Tweaks, Big Shifts</h4>
+        <p class="text-muted">
+          You start with reusable bags, shorter showers, mindful energy use. 
+          These micro-habits evolve into a lifestyle that reflects your eco-values.
+        </p>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="timeline-item mb-5 animate__animated animate__fadeInUp animate__delay-3s">
+      <div class="timeline-icon">📈</div>
+      <div class="timeline-content">
+        <h4 class="fw-bold">Step 4: Track. Improve. Repeat.</h4>
+        <p class="text-muted">
+          You see the numbers drop — carbon saved, trees planted, plastic avoided. 
+          EcoTracker turns progress into a story you can see, share, and be proud of.
+        </p>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="timeline-item mb-5 animate__animated animate__fadeInUp animate__delay-4s">
+      <div class="timeline-icon">🌟</div>
+      <div class="timeline-content">
+        <h4 class="fw-bold">Step 5: Become a Green Influencer</h4>
+        <p class="text-muted">
+          You're now part of a movement — inspiring friends, influencing change, 
+          and shaping a planet-first community. One voice becomes many. 🌐
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-5">
+    <a class="btn btn-lg btn-success px-5 py-2 fw-bold shadow rounded-pill hover-glow" routerLink="/calculator">
+      🚀 Start Tracking Your Impact Now
+    </a>
+  </div>
+</section>
+
+<!-- animate__animated animate__fadeInDown(animate_animated:-base class and animate__fadeInDown:-It makes the element fade in from the top ) -->
+
+<!-- Testimonials Section -->
+<section class="testimonial-section py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold text-success display-5 mb-3 animate__animated animate__fadeInDown">
+      🌍 EcoTracker Testimonials
+    </h2>
+    <p class="text-center mb-5 fs-5 text-muted">
+      Hear how <span class="fw-bold text-success">EcoTracker</span> is inspiring people 
+      to live greener and smarter every day.
+    </p>
+
+    <div class="row g-4">
+      <!-- Testimonial Card -->
+      <div class="col-md-4" *ngFor="let review of reviews; let i = index">
+        <div class="card testimonial-card shadow-lg border-0 rounded-4 h-100 p-4 
+                    animate__animated animate__fadeInUp animate__delay-{{i}}s">
+          <div class="text-center">
+            <img [src]="review.image" class="rounded-circle shadow mb-3" width="90" height="90" alt="User">
+            <h5 class="fw-bold mb-1 text-success">{{review.name}}</h5>
+            <p class="text-muted small mb-2">{{review.location}}</p>
+            <!-- Stars -->
+            <div class="stars">
+              <ng-container *ngFor="let star of [1,2,3,4,5]; let j = index">
+                <i class="bi" [ngClass]="j < review.rating ? 'bi-star-fill text-warning' : 'bi-star text-secondary'"></i>
+              </ng-container>
+            </div>
+          </div>
+          <blockquote class="blockquote text-center mt-3">
+            <p>“{{review.feedback}}”</p>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+

@@ -1,0 +1,30 @@
+<section class="allTips position-relative text-white text-center">
+    <video autoplay muted loop class="tips-video-bg">
+      <source src="blog-video.mp4" type="video/mp4"/>
+      
+    </video>
+    <div class="tips-overlay">
+     <h2 class="text-center fw-bold ">Stories That Inspire Change </h2>
+     <p class="fs-5" >Dive into sustainable living, innovative green solutions, and powerful eco journeys from across the globe.</p>
+
+     </div>
+  </section>
+
+<section class="eco-blogs py-5" style="background-color: #f1f8e9;">
+  <div class="container">
+    <div class="row g-4">
+      <div
+        class="col-md-4 animate__animated animate__fadeInUp"
+        *ngFor="let blog of blogs">
+        <div class="card shadow-sm h-100">
+          <img [src]="blog.img" class="card-img-top" [alt]="blog.title" style="height: 300px;">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">{{ blog.title }}</h5>
+            <p class="card-text">{{ blog.text }}</p>
+            <button (click)="viewDetails(blog.id)" class="bg-success p-1 text-white border border-success rounded">Continue Reading</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,213 @@
+<div class="eco-calculator-page container py-5">
+
+  <!-- 🌱 Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-4 animate__animated animate__fadeInDown">
+    <ol class="breadcrumb bg-transparent p-0">
+      <li class="breadcrumb-item">
+        <a routerLink="/" class="text-success text-decoration-none">
+          <i class="bi bi-house-fill me-1"></i> Home
+        </a>
+      </li>
+      <li class="breadcrumb-item" [ngClass]="{'active text-muted': currentPage === 'personalInfo'}" aria-current="page">
+        <a *ngIf="currentPage !== 'personalInfo'" routerLink="/personal-info" class="text-success text-decoration-none">Personal Info</a>
+        <span *ngIf="currentPage === 'personalInfo'">Personal Info</span>
+      </li>
+      <li class="breadcrumb-item active text-muted" aria-current="page">Calculate My Impact</li>
+    </ol>
+  </nav>
+
+  <!-- 👋 Greeting -->
+  <div class="greeting text-center mb-5 animate__animated animate__fadeInUp">
+    <h2 class="fw-bold display-6">
+      Hello, <span class="text-gradient">{{ userName || 'Eco Warrior' }}</span> 🌱
+    </h2>
+    <p class="lead text-muted">Let’s calculate your eco-impact and see how green your lifestyle really is.</p>
+
+    <!-- Progress bar -->
+    <div class="progress eco-progress shadow-sm rounded-pill" style="height: 14px; max-width: 500px; margin: auto;">
+      <div class="progress-bar eco-progress-bar" role="progressbar" 
+           [style.width.%]="progress"
+           [attr.aria-valuenow]="progress"
+           aria-valuemin="0" aria-valuemax="100">
+      </div>
+    </div>
+    <small class="text-muted mt-2 d-block">{{ progress }}% completed</small>
+  </div>
+
+
+
+ <!-- 🌍 Step-by-Step Form -->
+<div class="card shadow-lg border-0 rounded-4 p-4 animate__animated animate__fadeInUp">
+  <form [formGroup]="ecoForm" (ngSubmit)="calculateEcoImpact()" class="eco-form">
+
+    <!-- Step 1: Commute -->
+    <div *ngIf="currentStep === 1" class="eco-section mb-4 p-4 rounded-4 shadow-sm bg-white">
+      <h5 class="fw-bold text-success mb-3">
+        <i class="bi bi-bus-front-fill me-2"></i> How do you usually commute? <span class="text-danger">*</span>
+      </h5>
+      <div class="form-floating">
+        <select class="form-select rounded-pill shadow-sm" formControlName="transport">
+          <option value="" disabled selected>Select your commute</option>
+          <option *ngFor="let mode of transportOptions" [value]="mode">{{ mode }}</option>
+        </select>
+        <label for="transport">Choose your commute option</label>
+      </div>
+    </div>
+
+    <!-- Step 2: Energy -->
+    <div *ngIf="currentStep === 2" class="eco-section mb-4 p-4 rounded-4 shadow-sm bg-white">
+      <h5 class="fw-bold text-success mb-3">
+        <i class="bi bi-lightning-charge-fill me-2"></i> What’s your household energy source? <span class="text-danger">*</span>
+      </h5>
+      <div class="list-group shadow-sm rounded-4">
+        <label *ngFor="let energy of energySources" 
+               class="list-group-item list-group-item-action d-flex align-items-center">
+          <input type="checkbox" class="form-check-input me-3" 
+                 (change)="onCheckboxChange($event, 'energySources')" 
+                 [value]="energy"> 
+          <i class="bi me-2"
+             [ngClass]="{
+               'bi-lightning-fill': energy==='Electricity',
+               'bi-sun-fill': energy==='Solar',
+               'bi-fire': energy==='Gas',
+               'bi-wind': energy==='Wind'
+             }"></i>
+          {{ energy }}
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 3: Diet -->
+    <div *ngIf="currentStep === 3" class="eco-section mb-4 p-4 rounded-4 shadow-sm bg-white">
+      <h5 class="fw-bold text-success mb-3">
+        <i class="bi bi-egg-fried me-2"></i> Your diet preference? <span class="text-danger">*</span>
+      </h5>
+      <div class="list-group shadow-sm rounded-4">
+        <label *ngFor="let diet of dietOptions" 
+               class="list-group-item list-group-item-action d-flex align-items-center">
+          <input type="radio" class="form-check-input me-3" formControlName="diet" [value]="diet">
+          <i class="bi me-2"
+             [ngClass]="{
+               'bi-heart-fill': diet==='Vegetarian',
+               'bi-flower1': diet==='Vegan',
+               'bi-droplet': diet==='Pescatarian',
+               'bi-egg-fried': diet==='Omnivore'
+             }"></i>
+          {{ diet }}
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 4: Recycling -->
+    <div *ngIf="currentStep === 4" class="eco-section mb-4 p-4 rounded-4 shadow-sm bg-white">
+      <h5 class="fw-bold text-success mb-3">
+        <i class="bi bi-recycle me-2"></i> What items do you recycle regularly? <span class="text-danger">*</span>
+      </h5>
+      <div class="list-group shadow-sm rounded-4">
+        <label *ngFor="let item of recycleItems" 
+               class="list-group-item list-group-item-action d-flex align-items-center">
+          <input type="checkbox" class="form-check-input me-3"
+                 (change)="onCheckboxChange($event, 'recycleItems')" 
+                 [value]="item">
+          <i class="bi me-2"
+             [ngClass]="{
+               'bi-bottle': item==='Plastic',
+               'bi-cup-straw': item==='Glass',
+               'bi-file-text-fill': item==='Paper',
+               'bi-box-seam': item==='Metal'
+             }"></i>
+          {{ item }}
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 5: Air Travel -->
+    <div *ngIf="currentStep === 5" class="eco-section mb-4 p-4 rounded-4 shadow-sm bg-white">
+      <h5 class="fw-bold text-success mb-3">
+        <i class="bi bi-airplane-fill me-2"></i> How often do you travel by air annually? <span class="text-danger">*</span>
+      </h5>
+      <div class="form-floating">
+        <select class="form-select rounded-pill shadow-sm" formControlName="airTravel">
+          <option value="" disabled selected>Select frequency</option>
+          <option *ngFor="let freq of travelFrequency" [value]="freq">{{ freq }}</option>
+        </select>
+        <label for="airTravel">Air travel frequency</label>
+      </div>
+    </div>
+
+    <!-- Step Navigation -->
+    <div class="d-flex justify-content-between mt-4">
+      <button type="button" class="btn btn-outline-success rounded-pill px-4" 
+              (click)="prevStep()" *ngIf="currentStep > 1">
+        <i class="bi bi-arrow-left me-2"></i> Back
+      </button>
+
+      <button type="button" class="btn btn-success rounded-pill px-4" 
+              (click)="nextStep()" *ngIf="currentStep < 5">
+        Next <i class="bi bi-arrow-right ms-2"></i>
+      </button>
+
+      <button type="submit" 
+              class="btn btn-lg px-5 rounded-pill shadow-sm hover-scale"
+              [ngClass]="ecoForm.valid ? 'btn-success' : 'btn-outline-secondary disabled-btn'"
+              [disabled]="ecoForm.invalid"
+              *ngIf="currentStep === 5">
+        <i class="bi bi-calculator-fill me-2"></i> Calculate My Eco Impact
+      </button>
+    </div>
+  </form>
+</div>
+
+
+
+  <!-- 🎉 Result Card -->
+  <div *ngIf="ecoScore !== null" 
+       class="eco-result-card mt-5 p-4 shadow-lg rounded-4 text-center animate__animated animate__fadeInUp">
+
+    <!-- Dynamic Icon + Status -->
+    <div class="eco-result-icon mb-3 pulse" 
+         [ngClass]="getResultClass()">
+      <i class="fas fa-4x" [ngClass]="getResultIcon()"></i>
+    </div>
+
+    <!-- Title & Message -->
+    <h3 class="fw-bold text-gradient">{{ getEcoMessageTitle() }}</h3>
+    <p class="text-muted">{{ getEcoMessageBody() }}</p>
+
+    <!-- Animated Circular Score -->
+    <div class="eco-score-circle mx-auto my-4">
+      <svg class="circular-chart" viewBox="0 0 36 36">
+        <path class="circle-bg"
+              d="M18 2.0845
+                 a 15.9155 15.9155 0 0 1 0 31.831
+                 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+        <path class="circle"
+              [attr.stroke-dasharray]="ecoScore + ', 100'"
+              d="M18 2.0845
+                 a 15.9155 15.9155 0 0 1 0 31.831
+                 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+      </svg>
+      <div class="eco-score-number">{{ ecoScore }}</div>
+    </div>
+
+    <!-- Carbon Footprint -->
+    <div class="eco-carbon-display fs-5 fw-bold my-3">
+      🌍 Carbon Footprint: 
+      <span class="text-success">{{ carbonFootprint }} kg CO₂</span>
+    </div>
+
+    <!-- Tips -->
+    <div class="eco-tips text-start mt-4">
+      <h5 class="fw-bold text-success">💡 Suggested Actions:</h5>
+      <ul class="list-unstyled">
+        <li *ngFor="let tip of suggestedTips">✔ {{ tip }}</li>
+      </ul>
+    </div>
+
+    <!-- Action -->
+    <button class="btn btn-gradient px-4 py-2 rounded-pill shadow-sm mt-4" 
+            (click)="resetForm()">
+      <i class="fas fa-redo me-2"></i> Try Again
+    </button>
+  </div>
+</div>

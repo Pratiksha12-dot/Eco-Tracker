@@ -1,0 +1,48 @@
+
+  <!-- HERO SECTION -->
+<section class="knowledge-heading-section text-white d-flex align-items-center mb-5">
+  <div class="container text-center">
+    <h1 class="display-5 fw-bold animate_animated animate_fadeInDown">Track Your Carbon Footprint</h1>
+    <p class="lead animate_animated animate_fadeInUp">
+      Input your lifestyle habits and discover your eco-impact. Every action counts—start now!
+    </p>
+  </div>
+</section>
+
+<!-- CALCULATOR FORM -->
+<form [formGroup]="carbonForm" (ngSubmit)="onPersonalInfoSubmit()" class="container">
+
+  <!-- PERSONAL INFO -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-6 col-md-8 col-sm-10">
+      <div class="card p-4 shadow-lg border-start border-5 border-success animate__animated animate__fadeInUp">
+        <h5 class="fw-bold text-success">👤 Personal Info</h5>
+
+        <!-- Full Name -->
+        <label>Full Name:<span class="text-danger">*</span></label>
+        <input type="text" class="form-control mb-2" formControlName="name">
+        <div class="error-message text-danger"
+          *ngIf="carbonForm.get('name')?.invalid && carbonForm.get('name')?.touched">
+          Full Name is required
+        </div>
+
+        <!-- Email Address -->
+        <label>Email:<span class="text-danger">*</span></label>
+        <input type="email" class="form-control" formControlName="email">
+        <div class="error-message text-danger"
+          *ngIf="carbonForm.get('email')?.invalid && carbonForm.get('email')?.touched">
+          Valid Email is required
+        </div>
+
+        <div class="text-center mt-3">
+         <button type="button"
+        class="btn btn-success px-4"
+        (click)="onPersonalInfoSubmit()">
+  Next ➡
+</button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  </form>

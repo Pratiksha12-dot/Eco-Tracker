@@ -1,0 +1,92 @@
+.fade-in-section {
+  animation: fadeUp 1.2s ease-in;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.heading{
+    
+    /* font-weight: bold; */
+    font-style: normal;
+    display: inline-block;
+    background: linear-gradient(135deg, #046e0f, #23f40b);
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color:transparent;
+}
+
+.contact-section {
+  background: #f4fdf6;
+  font-family: 'Segoe UI', sans-serif;
+}
+.contact-section h2 {
+  font-size: 2rem;
+}
+.contact-section .form-control {
+  border-radius: 0.5rem;
+}
+.contact-section .btn {
+  border-radius: 0.5rem;
+}
+.rise-up-animate {
+  animation: riseUp 1s ease-out forwards;
+  opacity: 0; /* start hidden */
+}
+
+@keyframes riseUp {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.knowledge-heading-section {
+  background: url('/privacy-image.jpg') no-repeat center center/cover;
+  height: 60vh;
+  position: relative;
+  padding: 3rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.knowledge-heading-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); /* dark overlay */
+  z-index: 1;
+}
+
+.knowledge-heading-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Optional Animations (using Animate.css or custom fadeIn) */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate__fadeInUp {
+  animation: fadeInUp 1s ease forwards;
+}
+
+.animate__fadeInDown {
+  animation: fadeInUp 1s ease-in-out reverse;
+}

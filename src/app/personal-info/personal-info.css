@@ -1,0 +1,100 @@
+.knowledge-heading-section {
+  background: url('/calculator-image.webp') no-repeat center center/cover;
+  height: 60vh;
+  position: relative;
+  padding: 3rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.knowledge-heading-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); /* dark overlay */
+  z-index: 1;
+}
+
+.knowledge-heading-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Form Cards */
+.card {
+  border-radius: 1rem;
+  transition: transform 0.3s ease;
+  background-color: #ffffff;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Form Labels and Inputs */
+label {
+  font-weight: 600;
+  color: #388e3c;
+}
+
+input.form-control {
+  border-radius: 0.5rem;
+  border: 1px solid #c8e6c9;
+  transition: border-color 0.2s ease;
+}
+
+input.form-control:focus {
+  border-color: #66bb6a;
+  box-shadow: 0 0 0 0.1rem rgba(102, 187, 106, 0.25);
+}
+
+/* Result Box */
+.result-box {
+  border-left: 8px solid #4caf50;
+  background: linear-gradient(to right, #dcedc8, #c5e1a5);
+  animation: fadeInUp 0.8s ease-in-out;
+}
+
+/* Animated Button */
+button.btn-success {
+  border-radius: 50px;
+  font-size: 1.2rem;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+button.btn-success:hover {
+  background-color: #2e7d32;
+  transform: scale(1.05);
+}
+
+/* Progress Bar Animation */
+.progress-bar {
+  transition: width 1s ease-in-out;
+  font-size: 0.9rem;
+}
+
+/* Custom Animations if Animate.css is not sufficient */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .card {
+    margin-bottom: 1rem;
+  }
+
+  .result-box {
+    padding: 2rem 1rem;
+  }
+}

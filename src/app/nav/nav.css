@@ -1,0 +1,98 @@
+.poppins-thin {
+  font-family: "Poppins", sans-serif;
+  font-weight: bold;
+  font-style: normal;
+}
+
+a{
+    font-size:18px;
+   gap:10px;
+}
+.btn {
+  background: linear-gradient(135deg, #046e0f, #23f40b);
+  color: white;
+  padding: 10px;
+  margin-right: 60px;
+  width: 160px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(4, 110, 15, 0.4);
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #23f40b, #046e0f);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(9, 132, 22, 0.6);
+}
+
+img{
+    border:none;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+img:hover{
+     background: linear-gradient(135deg, #23f40b, #046e0f);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(9, 132, 22, 0.6);
+}
+
+.active-link {
+  font-weight: bold;
+  border-bottom: 2px solid #23f40b;
+  color: #23f40b !important;
+}
+.nav-link {
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #23f40b !important;
+  border-bottom: 2px solid #23f40b;
+}
+.dropdown-menu .active-tip {
+  background: linear-gradient(135deg, #046e0f, #23f40b);
+  color: white !important;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: all 0.3s ease-in-out;
+}
+.dropdown-menu .dropdown-item:hover {
+  background-color: #eaffea;
+  color: #046e0f;
+  font-weight: bold;
+}
+.offcanvas-custom-width {
+  width: 70% !important;
+  max-width: none; /* Remove Bootstrap's default max-width of 500px */
+}
+.navbar
+{
+  margin-top:-8px;
+}
+.gradient-marquee {
+  background: linear-gradient(90deg, #046e0f, #23f40b);
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+@media (min-width: 992px) { /* For large screens and above */
+  .navbar-nav .nav-item {
+    font-size: 16px; /* Adjust font size */
+    padding-left: 20px; /* Adjust horizontal padding */
+    padding-right: 20px;
+  }
+
+  .navbar-nav {
+    flex-wrap: nowrap !important; /* Prevent wrapping */
+  }
+}
+
+
+
+

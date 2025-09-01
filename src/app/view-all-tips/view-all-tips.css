@@ -1,0 +1,143 @@
+/* 👇 Animation Keyframes: Upward fade-in effect */
+@keyframes riseUp {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Card Container */
+.flip-card-v2 {
+  background-color: transparent;
+  width: 100%;
+  height: 350px;
+  perspective: 1200px;
+  transition: transform 0.3s ease-in-out;
+  
+  /* 👇 Apply rise animation */
+  animation: riseUp 0.8s ease-out forwards;
+  opacity: 0; /* Required for animation */
+}
+
+/* Staggered animation (optional, set inline in Angular) */
+.flip-card-v2.ng-animating {
+  opacity: 1;
+}
+
+/* Inner structure */
+.flip-card-inner-v2 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+}
+
+.flip-card-v2:hover .flip-card-inner-v2 {
+  transform: rotateY(180deg) scale(1.03);
+}
+
+/* Front & Back Shared */
+.flip-card-front-v2,
+.flip-card-back-v2 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Front */
+.flip-card-front-v2 {
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.4s;
+}
+
+.flip-card-front-v2 img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.flip-card-front-v2 .card-body {
+  padding: 15px;
+  text-align: center;
+  background: #f9fff9;
+}
+
+.flip-card-v2:hover .flip-card-front-v2 img {
+  transform: scale(1.05);
+}
+
+/* Back */
+.flip-card-back-v2 {
+  background: linear-gradient(135deg, #046e0f, #23f40b);
+  color: white;
+  transform: rotateY(180deg);
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flip-card-back-v2 .card-body {
+  padding: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Glow and Pop */
+.flip-card-v2:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px rgba(4, 110, 15, 0.4);
+}
+.allTips
+{
+  height: 60vh;
+  position: relative;
+  display: flex;
+  align-items:center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.tips-video-bg
+{
+  position:absolute;
+  top: 0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0.6;
+}
+.tips-overlay
+{
+  position:relative;
+  z-index: 2;
+  padding:2rem;
+  max-width:900px;
+
+}
+.tips-overlay h2{
+  font-size: 2.8rem;
+  font-weight: 700;
+  color:#fff;
+  text-shadow: 2px 2px 2px 6px rgba(0,0,0,0.5);
+}

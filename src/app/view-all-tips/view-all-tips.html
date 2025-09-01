@@ -1,0 +1,42 @@
+
+  <section class="allTips position-relative text-white text-center">
+    <video autoplay muted loop playshine class="tips-video-bg">
+      <source src="video.mp4" type="video/mp4"/>
+      
+    </video>
+    <div class="tips-overlay">
+     <h2 class="text-center ">Let’s Go Green Together</h2>
+     <p class="fs-3 "> Smart, Simple, and Sustainable Living Starts Now</p>
+
+     </div>
+  </section>
+
+
+<div class="container my-5">
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let tip of allTips">
+      <div class="flip-card-v2">
+        <div class="flip-card-inner-v2">
+        
+          <!-- Front of Card -->
+          <div class="flip-card-front-v2">
+            <img [src]="tip.imageurl" alt="Eco Tip" class="card-img-top" style="height:200px">
+            <div class="card-body">
+              <h5 class="card-title mt-4" style="font-weight: bold;">{{ tip.title }}</h5>
+              <p class="card-text">{{ tip.description }}</p>
+            </div>
+          </div>
+
+          <!-- Back of Card -->
+          <div class="flip-card-back-v2">
+            <div class="card-body">
+              <h5>Why this tip matters:</h5>
+              <p>{{ tip.details }}</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,149 @@
+
+.section {
+  position: relative;
+  height: 100vh;
+  background-image: url('/HomeBackground.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(16, 54, 24, 0.7);
+  z-index: 1;
+  /* border-radius: 0 0 40px 40px; */
+}
+
+.heading {
+  position: relative;
+  z-index: 2;
+  color: white;
+  padding: 20px;
+}
+
+.animate-typewriter {
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 3.5s steps(30, end) forwards;
+ 
+}
+
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+
+.animate-fade-in {
+  animation: fadeIn 4s ease-in forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.leaf-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+}
+
+.leaf {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.8;
+  animation: floatLeaf 12s infinite linear;
+}
+
+.leaf1 { left: 10%; animation-delay: 0s; }
+.leaf2 { left: 50%; animation-delay: 3s; }
+.leaf3 { left: 80%; animation-delay: 6s; }
+
+@keyframes floatLeaf {
+  0% { bottom: -50px; transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+  100% { bottom: 100vh; transform: rotate(360deg); }
+}
+
+
+/* // */
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18px;
+  width: 4px;
+  background: linear-gradient(to bottom, #2e7d32, #81c784);
+  border-radius: 2px;
+}
+.timeline-item {
+  position: relative;
+  padding-left: 3rem;
+}
+.timeline-icon {
+  position: absolute;
+  left: -5px;
+  top: 0;
+  background: #fff;
+  border: 3px solid #2e7d32;
+  border-radius: 50%;
+  padding: 0.5rem;
+  font-size: 1.5rem;
+  color: #2e7d32;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.timeline-content {
+  background: #f9fff5;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* Button Glow */
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(46,125,50,0.6);
+  transform: translateY(-3px);
+  transition: all 0.3s ease;
+}
+
+/* Testimonials */
+.testimonial-card {
+  background: linear-gradient(135deg, #f1fff5, #e0f7e9);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.stars i {
+  font-size: 1.1rem;
+  margin: 0 1px;
+}
+
+
+

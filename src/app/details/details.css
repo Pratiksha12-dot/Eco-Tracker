@@ -1,0 +1,112 @@
+/* Root container styling */
+.container {
+  background-color: #f4fdf5;
+  padding: 2rem 1.5rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  background-color: #f4fdf5; 
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05)
+
+}
+
+/* Animated row */
+.animate_animated.animate_fadeInUp {
+  animation: fadeInUp 0.8s ease-in-out both;
+}
+
+/* Image styling */
+.container img {
+  width: 100%;
+  max-width: 760px;
+  height: 700px;
+  object-fit: cover;
+  border-radius: 5px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.container img:hover {
+  transform: scale(1.02);
+}
+
+/* Labels and headings */
+.container .text-success {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}
+
+.container h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2e7d32;
+  margin-bottom: 0.2rem;
+}
+
+.container .text-muted {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+/* Lead paragraph */
+.container .lead {
+  font-size: 1.15rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+/* Section headings and text */
+.blog-content h4 {
+  font-size: 1.25rem;
+  color: #2c3e50;
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+
+.blog-content p {
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Button styling */
+.container .btn-success {
+  background-color: #43a047;
+  border: none;
+  font-size: 1rem;
+  transition: background-color 0.3s, transform 0.3s;
+  box-shadow: 0 4px 12px rgba(67, 160, 71, 0.25);
+}
+
+.container .btn-success:hover {
+  background-color: #388e3c;
+  transform: translateY(-2px);
+}
+
+/* Fade In Up Keyframe (if Animate.css is not used) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .blog-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .blog-container img {
+    height: auto;
+    max-width: 100%;
+  }
+
+  .blog-container h2 {
+    font-size: 1.5rem;
+  }
+}

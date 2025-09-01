@@ -1,0 +1,113 @@
+.section-light {
+  background-color: #f9f9f9;
+  padding: 60px 0;
+}
+
+.section-colored {
+  background: linear-gradient(120deg, #e0f7fa, #ffffff);
+  padding: 60px 0;
+}
+
+/* Headings */
+.gradient-text {
+  font-weight: bold;
+  font-style: normal;
+  display: inline-block;
+  background: linear-gradient(135deg, #046e0f, #23f40b);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Paragraph Styling */
+p {
+  font-size: 1.05rem;
+  color: #2c3e50;
+  line-height: 1.8;
+}
+
+/* Divider */
+.divider {
+  height: 4px;
+  background: linear-gradient(90deg, #23f40b, #2c3e50);
+  width: 60%;
+  margin: 30px auto;
+  border-radius: 50px;
+}
+
+/* Cards */
+.border {
+  border: 2px solid #d0f0d0;
+  border-radius: 15px;
+  background-color: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.border:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(44, 62, 80, 0.1);
+}
+
+/* Buttons */
+.btn {
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-success {
+  background-color: #2e7d32;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #1b5e20;
+  transform: scale(1.05);
+}
+
+.btn-outline-secondary {
+  border-color: #2c3e50;
+  color: #2c3e50;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #e0f2f1;
+  transform: scale(1.05);
+}
+
+/* Icons */
+.bi {
+  font-size: 2rem;
+  padding: 15px;
+  border-radius: 50%;
+  background-color: #e8f5e9;
+  transition: transform 0.4s;
+}
+
+.bi:hover {
+  transform: scale(1.2);
+  background-color: #c8e6c9;
+}
+
+/* Animation */
+.fade-in-section {
+  animation: fadeIn 1.5s ease-in;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1, h3 {
+    font-size: 1.7rem;
+  }
+
+  .border {
+    margin-bottom: 20px;
+  }
+}

@@ -1,0 +1,118 @@
+/* Blog Hero Section */
+.eco-blog-hero {
+  background-size: cover;
+  background-position: center;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.eco-blog-hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.eco-blog-hero p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Blog Cards Section */
+.eco-blogs {
+  background-color: #f1f8e9;
+  padding: 4rem 1rem;
+}
+
+.eco-blogs .card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.eco-blogs .card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(34, 139, 34, 0.2);
+}
+
+.eco-blogs .card-title {
+  font-size: 1.25rem;
+  color: #1b5e20;
+}
+
+.eco-blogs .card-text {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.eco-blogs .btn {
+  background-color: #2e7d32;
+  color: #fff;
+  transition: background-color 0.3s ease;
+}
+
+.eco-blogs .btn:hover {
+  background-color: #1b5e20;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .eco-blog-hero h1 {
+    font-size: 2rem;
+  }
+
+  .eco-blogs .card-title {
+    font-size: 1.1rem;
+  }
+
+  .eco-blogs .card-text {
+    font-size: 0.9rem;
+  }
+}
+
+
+
+
+
+.allTips
+{
+  height: 60vh;
+  position: relative;
+  display: flex;
+  align-items:center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.tips-video-bg
+{
+  position:absolute;
+  top: 0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0.6;
+}
+.tips-overlay
+{
+  position:relative;
+  z-index: 2;
+  padding:2rem;
+  max-width:900px;
+
+}
+.tips-overlay h2{
+  font-size: 2.8rem;
+  font-weight: 700;
+  color:#fff;
+  text-shadow: 2px 2px 2px 6px rgba(0,0,0,0.5);
+}

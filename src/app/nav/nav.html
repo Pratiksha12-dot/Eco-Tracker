@@ -1,0 +1,60 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid">
+    <!-- Brand / Logo -->
+    <a class="navbar-brand" href="#">
+      <img src="./Logo_Image.png" alt="EcoTracker Logo" height="60" width="120">
+    </a>
+
+    <!-- Offcanvas Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+      aria-controls="offcanvasNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Offcanvas Sidebar Menu -->
+    <div class="offcanvas offcanvas-end text-bg-dark offcanvas-custom-width"
+     tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">EcoTracker Menu</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
+          <li class="nav-item">
+            <a class="nav-link text-light" routerLink="home" routerLinkActive="active-link" data-bs-dismiss="offcanvas">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-light" routerLink="blog" routerLinkActive="active-link"  [routerLinkActiveOptions]="{ exact: false }" data-bs-dismiss="offcanvas">Blogs</a>
+          </li>
+         <li class="nav-item dropdown" 
+    routerLinkActive="active-link" 
+    [routerLinkActiveOptions]="{ exact: false }">
+  <a class="nav-link dropdown-toggle text-light" href="#" role="button" data-bs-toggle="dropdown" data-bs-dismiss="offcanvas">
+    Eco Tips
+  </a>
+  <ul class="dropdown-menu dropdown-menu-dark">
+    <li><a class="dropdown-item" routerLink="home-tips" data-bs-dismiss="offcanvas">🏡 Home Tips</a></li>
+    <li><a class="dropdown-item" routerLink="travel-tips" data-bs-dismiss="offcanvas">🚗 Travel Tips</a></li>
+    <li><a class="dropdown-item" routerLink="shopping-tips" data-bs-dismiss="offcanvas">🛍️ Shopping Tips</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item text-success" routerLink="view-all-tips" data-bs-dismiss="offcanvas">View All Tips →</a></li>
+  </ul>
+</li>
+
+          <li class="nav-item">
+            <a class="nav-link text-light" routerLink="about-us" routerLinkActive="active-link" data-bs-dismiss="offcanvas">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-light" routerLink="contact-us" routerLinkActive="active-link" data-bs-dismiss="offcanvas">Contact Us</a>
+          </li>
+        </ul>
+
+        <!-- CTA Button -->
+        <div class="">
+          <button class="btn btn-outline-light " routerLink="personal-info">Start Tracking Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
